@@ -1,0 +1,18 @@
+{
+  "id": 27,
+  "jsonrpc": "2.0",
+  "result": {
+    "asset_descriptor": {
+      "current_supply": 2100000000000000,
+      "decimal_point": 8,
+      "full_name": "BLAZE",
+      "hidden_supply": false,
+      "meta_info": "🔥",
+      "owner": "93ca6ed589644a2d9921e5fe3b8a6cc71ec00d262c2cfe73a6912aa18bd568ef",
+      "owner_eth_pub_key": "",
+      "ticker": "BLAZE",
+      "total_max_supply": 2100000000000000
+    },
+    "status": "OK"
+  }
+}

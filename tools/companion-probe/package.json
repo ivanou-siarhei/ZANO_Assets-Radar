@@ -1,0 +1,21 @@
+{
+  "name": "zano-asset-radar-companion-probe",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "esbuild probe.js --bundle --platform=browser --format=esm --outfile=public/bundle.js",
+    "start": "node server.mjs",
+    "test:mock": "node test-mock.mjs"
+  },
+  "dependencies": {
+    "zano_web3": "10.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

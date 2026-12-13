@@ -1,0 +1,18 @@
+{
+  "id": 25,
+  "jsonrpc": "2.0",
+  "result": {
+    "asset_descriptor": {
+      "current_supply": 120000000000,
+      "decimal_point": 4,
+      "full_name": "Freedom Dollar",
+      "hidden_supply": false,
+      "meta_info": "FreedomDollar.com – A decentralized, algorithmic currency built to be censorship-resistant and borderless. It is a stable, fungible, global dollar alternative that puts financial control back into the hands of users worldwide.",
+      "owner": "497d6b7acd06401c59b2d52a3967968e8ca507a25f80e44d2bb4b5f8a348c7c1",
+      "owner_eth_pub_key": "",
+      "ticker": "fUSD",
+      "total_max_supply": 10000000000000000000
+    },
+    "status": "OK"
+  }
+}

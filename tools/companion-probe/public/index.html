@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zano Companion local probe</title>
+    <link rel="stylesheet" href="/probe.css" />
+    <script type="module" src="/bundle.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Zano Companion local probe</h1>
+      <p class="warning">
+        Local research only. This page can change the active wallet's local whitelist after you
+        explicitly approve the extension prompt. Use a test wallet and a test asset ID.
+      </p>
+      <p>
+        Never enter a wallet password, seed, private key, wallet address, or connection secret here.
+        This probe does not request balances, history, signatures, or transfers. Nothing is sent to
+        a web server.
+      </p>
+      <p>
+        The SDK and extension source use different method names. Test them separately; neither is
+        enabled in the application until the real result is confirmed.
+      </p>
+      <section>
+        <h2>1. Provider and permission</h2>
+        <button id="detect" type="button">Check extension availability</button
+        ><button id="permission" type="button">Request general permission</button>
+        <p>
+          General permission allows the site to request basic wallet information. This probe does
+          not request or display that information. Approve only if you are comfortable with the
+          permission.
+        </p>
+      </section>
+      <section>
+        <h2>2. Test an asset</h2>
+        <label for="asset">Full test asset ID</label
+        ><input id="asset" autocomplete="off" spellcheck="false" maxlength="64" /><label
+          for="confirm-id"
+          >Enter the same asset ID again</label
+        ><input id="confirm-id" autocomplete="off" spellcheck="false" maxlength="64" /><label
+          ><input id="ack" type="checkbox" /> I intend to add this exact ID to the active test
+          wallet's whitelist.</label
+        >
+        <div class="buttons">
+          <button id="sdk" type="button">Test SDK method</button
+          ><button id="native" type="button">Test extension-native method</button>
+        </div>
+        <p>
+          Each button opens a separate confirmation and may open a Companion approval dialog. Do not
+          retry automatically. Check the wallet interface yourself to confirm the final whitelist
+          state.
+        </p>
+      </section>
+      <section>
+        <h2>3. Safe result</h2>
+        <p id="status" role="status" aria-live="polite">No request has been made.</p>
+        <label for="extension-version">Installed extension version (optional)</label
+        ><input id="extension-version" autocomplete="off" placeholder="For example: 1.3.5" /><label
+          ><input id="confirmed" type="checkbox" /> I personally checked the test wallet and the
+          asset is in its whitelist.</label
+        ><button id="report" type="button">Prepare sanitized report</button>
+        <pre id="output"></pre>
+        <p>
+          The report includes only outcome categories, version and your confirmation. It contains no
+          wallet address, asset ID, balances, raw responses or secret material. Review it before
+          sharing.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

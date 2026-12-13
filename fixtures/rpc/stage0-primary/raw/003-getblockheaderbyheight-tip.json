@@ -1,0 +1,20 @@
+{
+  "id": 3,
+  "jsonrpc": "2.0",
+  "result": {
+    "block_header": {
+      "depth": 0,
+      "difficulty": "9985795590608",
+      "hash": "c6b7f383ab38b6f07f969ba1948c984a0435c14e3d0aef4677cb1948b4ab00e4",
+      "height": 3941525,
+      "major_version": 3,
+      "minor_version": 0,
+      "nonce": 27099663092322037,
+      "orphan_status": false,
+      "prev_hash": "8e98abeb3379895ae5b67b2bf7711bcdf4dcc83232c9d80a4d2447b54d9ec2d7",
+      "reward": 1000000000000,
+      "timestamp": 1796983101
+    },
+    "status": "OK"
+  }
+}

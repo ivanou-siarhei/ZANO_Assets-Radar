@@ -1,0 +1,38 @@
+[
+  {
+    "asset_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ticker": "DEMO",
+    "full_name": "Synthetic demonstration asset",
+    "decimal_point": 12,
+    "current_supply": 9007199254740993,
+    "total_max_supply": 18446744073709551615,
+    "hidden_supply": false,
+    "meta_info": "Synthetic MOCK data; not an on-chain asset",
+    "owner": "synthetic-control-key",
+    "owner_eth_pub_key": ""
+  },
+  {
+    "asset_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ticker": "DEMO",
+    "full_name": "Synthetic second asset",
+    "decimal_point": 0,
+    "current_supply": 12,
+    "total_max_supply": 100,
+    "hidden_supply": false,
+    "meta_info": "Synthetic MOCK data",
+    "owner": "synthetic-control-key",
+    "owner_eth_pub_key": ""
+  },
+  {
+    "asset_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "ticker": "TEST",
+    "full_name": "Synthetic third asset",
+    "decimal_point": 2,
+    "current_supply": 125,
+    "total_max_supply": 10000,
+    "hidden_supply": false,
+    "meta_info": "Synthetic MOCK data",
+    "owner": "synthetic-control-key",
+    "owner_eth_pub_key": ""
+  }
+]

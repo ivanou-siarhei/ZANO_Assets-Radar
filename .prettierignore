@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+fixtures
+docs
+pnpm-lock.yaml
+.opencode
+lib/unicode-scripts.ts
+vendor/unicode/
+.next
+out
+next-env.d.ts
+playwright-report
+test-results
+data/preview-snapshot.json
+.cache
+tools/companion-probe/public/bundle.js

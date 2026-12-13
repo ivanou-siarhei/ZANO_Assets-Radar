@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  background: #f5f7f6;
+  color: #173129;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 2rem 1rem 4rem;
+}
+section {
+  background: white;
+  border: 1px solid #d7e3dd;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+}
+input:not([type='checkbox']) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+}
+button {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid #ae5100;
+  outline-offset: 3px;
+}
+.warning {
+  color: #8b4400;
+  font-weight: bold;
+}
+pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

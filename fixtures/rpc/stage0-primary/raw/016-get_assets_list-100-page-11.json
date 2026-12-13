@@ -1,0 +1,30 @@
+{
+  "id": 16,
+  "jsonrpc": "2.0",
+  "result": {
+    "assets": [{
+      "asset_id": "ff2086a38d2c520aaa79f3d77ac0b8a2f5645c66580bbfac1bdfffdff037eed6",
+      "current_supply": 100,
+      "decimal_point": 0,
+      "full_name": "Obscura",
+      "hidden_supply": false,
+      "meta_info": "{\"name\":\"Obscura test\",\"description\":\"Most exclusive NFT collection on Obscura\",\"type\":\"Obscura NFT\",\"image\":\"ipfs:\/\/QmbxfNHX9edrezd5VVZHJwsmytYf4ApvTgQqfQgTxkBE6w\/Obscura test\",\"timestamp\":1744547953867}",
+      "owner": "4a2e63dd7fd9d6772f657a1f661f122157d6150ddc664901ddea8681255faba6",
+      "owner_eth_pub_key": "",
+      "ticker": "OBSC",
+      "total_max_supply": 100
+    },{
+      "asset_id": "ff43b91904b7db33847ba5988f14b4cf0139e213c83a320dd6c52ced799a056f",
+      "current_supply": 8000000000000,
+      "decimal_point": 6,
+      "full_name": "Terragon",
+      "hidden_supply": false,
+      "meta_info": "",
+      "owner": "93ca6ed589644a2d9921e5fe3b8a6cc71ec00d262c2cfe73a6912aa18bd568ef",
+      "owner_eth_pub_key": "",
+      "ticker": "TGN",
+      "total_max_supply": 8000000000000
+    }],
+    "status": "OK"
+  }
+}
