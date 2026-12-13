@@ -1,0 +1,18 @@
+{
+  "id": 26,
+  "jsonrpc": "2.0",
+  "result": {
+    "asset_descriptor": {
+      "current_supply": 892647478,
+      "decimal_point": 8,
+      "full_name": "BTCX",
+      "hidden_supply": false,
+      "meta_info": "",
+      "owner": "0000000000000000000000000000000000000000000000000000000000000000",
+      "owner_eth_pub_key": "03f3e70f95b08f6238acca21dab908a46cab1e4ce8a0761a2d11353218c9952702",
+      "ticker": "BTCX",
+      "total_max_supply": 2100000000000000
+    },
+    "status": "OK"
+  }
+}

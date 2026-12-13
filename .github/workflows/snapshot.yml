@@ -1,0 +1,122 @@
+# Preparation only. Live collection stays disabled until the owner configures
+# the ZANO_DAEMON_URL secret and sets ENABLE_PREVIEW_SNAPSHOT=true. The validated
+# PREVIEW store is persisted to the dedicated preview-data branch; this workflow
+# never deploys or promotes data. Create the protected preview-data branch first.
+name: PREVIEW snapshot draft
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: 'Allow creating a new PREVIEW baseline when the data branch has no store'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-snapshot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_PREVIEW_SNAPSHOT == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout application
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout PREVIEW data branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: preview-data
+          path: .preview-data
+          persist-credentials: true
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Restore PREVIEW store from data branch
+        shell: bash
+        run: |
+          rm -rf .development-data/PREVIEW
+          mkdir -p .development-data
+          if [[ -d .preview-data/PREVIEW ]]; then
+            cp -a .preview-data/PREVIEW .development-data/PREVIEW
+          fi
+      - name: Validate restored PREVIEW store
+        shell: bash
+        run: |
+          if [[ -s .development-data/PREVIEW/status.json ]]; then
+            pnpm validate:dev --mode PREVIEW
+          else
+            echo 'No restored PREVIEW status; baseline check will decide whether bootstrap is allowed.'
+          fi
+      - name: Require an established baseline
+        if: ${{ github.event_name == 'schedule' || inputs.bootstrap != true }}
+        shell: bash
+        run: |
+          test -s .development-data/PREVIEW/status.json || {
+            echo 'No restored PREVIEW store. Run workflow_dispatch with bootstrap=true for the first approved baseline.' >&2
+            exit 1
+          }
+      - name: Validate live collection configuration
+        shell: bash
+        env:
+          ZANO_DAEMON_URL: ${{ secrets.ZANO_DAEMON_URL }}
+        run: |
+          if [[ -z "${ZANO_DAEMON_URL}" ]]; then
+            echo 'ZANO_DAEMON_URL secret is not configured; refusing live collection.' >&2
+            exit 1
+          fi
+      - name: Collect single-source PREVIEW
+        id: collect
+        shell: bash
+        env:
+          ZANO_DAEMON_URL: ${{ secrets.ZANO_DAEMON_URL }}
+          ZANO_ASSET_SCAN_COUNT: 100
+          ZANO_ASSET_PAGE_PAUSE_MS: 200
+          ZANO_ASSET_PAGE_CAP: 20
+        run: |
+          set -o pipefail
+          pnpm preview:collect | tee collect-result.json
+          node -e "const r=require('./collect-result.json'); console.log('content_changed='+String(r.content_changed)); console.log('revision='+String(r.revision))" >> "$GITHUB_OUTPUT"
+      - name: Export portable PREVIEW snapshot
+        run: pnpm preview:export
+      - name: Build static export
+        run: pnpm build
+      - name: Verify static export
+        run: pnpm verify:export
+      - name: Persist validated PREVIEW store
+        if: ${{ steps.collect.outputs.content_changed == 'true' }}
+        shell: bash
+        run: |
+          rm -rf .preview-data/PREVIEW
+          cp -a .development-data/PREVIEW .preview-data/PREVIEW
+          cd .preview-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PREVIEW
+          if git diff --cached --quiet; then
+            echo 'No PREVIEW store change to commit.'
+            exit 0
+          fi
+          git commit -m "Update PREVIEW store ${GITHUB_RUN_ID}"
+          git push origin HEAD:preview-data
+      - name: Upload reviewed PREVIEW artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: preview-snapshot
+          path: |
+            data/preview-snapshot.json
+            out/data/catalog.json
+            out/data/status.json
+          if-no-files-found: error
+          retention-days: 7

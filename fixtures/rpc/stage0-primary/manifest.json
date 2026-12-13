@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "stage": "0A",
+  "mode": "preview",
+  "source": "primary",
+  "sourceUrl": "http://37.27.100.59:10500/json_rpc",
+  "nodeVersion": "2.2.3.609[2ae520c]",
+  "nodeHeight": 3941526,
+  "startedAt": "2026-12-11T10:01:15.642Z",
+  "finishedAt": "2026-12-11T10:01:31.290Z",
+  "sanitization": "Sensitive-key scan passed; raw public read-only responses.",
+  "fixtures": [
+    {
+      "sequence": 1,
+      "label": "getinfo",
+      "method": "getinfo",
+      "params": {
+        "flags": 1048575
+      },
+      "requestId": 1,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 203,
+      "attempts": 1,
+      "file": "raw/001-getinfo.json",
+      "sha256": "90d05027e3fc84f8fc2dfdd902fc732747130320de6135a705d2e902534da45c"
+    },
+    {
+      "sequence": 2,
+      "label": "getlastblockheader-before",
+      "method": "getlastblockheader",
+      "params": {},
+      "requestId": 2,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 54,
+      "attempts": 1,
+      "file": "raw/002-getlastblockheader-before.json",
+      "sha256": "e043207b90eb1c4d269a4ac47374fe4f32b7ceefb1c90fddc266e6bef196d001"
+    },
+    {
+      "sequence": 3,
+      "label": "getblockheaderbyheight-tip",
+      "method": "getblockheaderbyheight",
+      "params": {
+        "height": 3941525
+      },
+      "requestId": 3,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 53,
+      "attempts": 1,
+      "file": "raw/003-getblockheaderbyheight-tip.json",
+      "sha256": "476efd956b4d45b650c5178147d2af661b49d9024deef97d11785cf09a7557b2"
+    },
+    {
+      "sequence": 4,
+      "label": "getblockheaderbyheight-anchor",
+      "method": "getblockheaderbyheight",
+      "params": {
+        "height": 3940525
+      },
+      "requestId": 4,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 54,
+      "attempts": 1,
+      "file": "raw/004-getblockheaderbyheight-anchor.json",
+      "sha256": "dbbdbf12057d61213dbee4b40317ffa65b85717903434fd4cbd78d2579d0ef32"
+    },
+    {
+      "sequence": 5,
+      "label": "getblockheaderbyheight-one",
+      "method": "getblockheaderbyheight",
+      "params": {
+        "height": 1
+      },
+      "requestId": 5,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 53,
+      "attempts": 1,
+      "file": "raw/005-getblockheaderbyheight-one.json",
+      "sha256": "a30242964dd65f65ebf8fec24f9a808febfe6e63c6e79ea02ecf95f6a616b058"
+    },
+    {
+      "sequence": 6,
+      "label": "get_assets_list-100-page-1",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 0
+      },
+      "requestId": 6,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 157,
+      "attempts": 1,
+      "file": "raw/006-get_assets_list-100-page-1.json",
+      "sha256": "f071307022f280139a9be65f8e9e5b9065f6f1fe5db6c7ff9272b3dcd81d0fc5"
+    },
+    {
+      "sequence": 7,
+      "label": "get_assets_list-100-page-2",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 100
+      },
+      "requestId": 7,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 160,
+      "attempts": 1,
+      "file": "raw/007-get_assets_list-100-page-2.json",
+      "sha256": "4e51c73a7ed2c1133bb1fbed9a2bcd439bbc24b2bcf3444c695e2aa29520e9d4"
+    },
+    {
+      "sequence": 8,
+      "label": "get_assets_list-100-page-3",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 200
+      },
+      "requestId": 8,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 159,
+      "attempts": 1,
+      "file": "raw/008-get_assets_list-100-page-3.json",
+      "sha256": "717748865819680a34ec1b59168443281fd69f1f12d82dbee9281de329e1b7da"
+    },
+    {
+      "sequence": 9,
+      "label": "get_assets_list-100-page-4",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 300
+      },
+      "requestId": 9,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 160,
+      "attempts": 1,
+      "file": "raw/009-get_assets_list-100-page-4.json",
+      "sha256": "9bd387d187cc9a425737f8d18e8a0e4c23c2bf586f4320c8e7863305e194019a"
+    },
+    {
+      "sequence": 10,
+      "label": "get_assets_list-100-page-5",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 400
+      },
+      "requestId": 10,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 159,
+      "attempts": 1,
+      "file": "raw/010-get_assets_list-100-page-5.json",
+      "sha256": "b9d462b36414aa17341e2335984ae3ecdf5ef3662a511093ab46662c94562f82"
+    },
+    {
+      "sequence": 11,
+      "label": "get_assets_list-100-page-6",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 500
+      },
+      "requestId": 11,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 161,
+      "attempts": 1,
+      "file": "raw/011-get_assets_list-100-page-6.json",
+      "sha256": "ab55230abfef8b47b033e7cb4e9c2e861aced7a607bebb531505e48b1f2ac0bc"
+    },
+    {
+      "sequence": 12,
+      "label": "get_assets_list-100-page-7",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 600
+      },
+      "requestId": 12,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 160,
+      "attempts": 1,
+      "file": "raw/012-get_assets_list-100-page-7.json",
+      "sha256": "9150116c913602b492bd8ea34c2f59624e8ac758d019fa00e751c819dca7e5ee"
+    },
+    {
+      "sequence": 13,
+      "label": "get_assets_list-100-page-8",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 700
+      },
+      "requestId": 13,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 158,
+      "attempts": 1,
+      "file": "raw/013-get_assets_list-100-page-8.json",
+      "sha256": "54587e878a9806b9ec30273551b76b196aae2487da4a55f89d55022374eb9368"
+    },
+    {
+      "sequence": 14,
+      "label": "get_assets_list-100-page-9",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 800
+      },
+      "requestId": 14,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 161,
+      "attempts": 1,
+      "file": "raw/014-get_assets_list-100-page-9.json",
+      "sha256": "7e298e8bbafa8340c33bc449c59384d4b43c03a887b53723fb75bd571a284039"
+    },
+    {
+      "sequence": 15,
+      "label": "get_assets_list-100-page-10",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 900
+      },
+      "requestId": 15,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 164,
+      "attempts": 1,
+      "file": "raw/015-get_assets_list-100-page-10.json",
+      "sha256": "6e90982ea40233fdfda8a9b76a7760a95ff47f6ba185aac19dfe3adbd240b33b"
+    },
+    {
+      "sequence": 16,
+      "label": "get_assets_list-100-page-11",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 1000
+      },
+      "requestId": 16,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 58,
+      "attempts": 1,
+      "file": "raw/016-get_assets_list-100-page-11.json",
+      "sha256": "16e4488904308ca854b472b85e3f7ece7a9e3c8f2f4cd1bf9ea08c761930c5b6"
+    },
+    {
+      "sequence": 17,
+      "label": "get_assets_list-100-page-12",
+      "method": "get_assets_list",
+      "params": {
+        "count": 100,
+        "offset": 1100
+      },
+      "requestId": 17,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 56,
+      "attempts": 1,
+      "file": "raw/017-get_assets_list-100-page-12.json",
+      "sha256": "b1c4fa324d6d792bcac318218ef69714295e646dafa46a52c8acc01e5e9ef17a"
+    },
+    {
+      "sequence": 18,
+      "label": "get_assets_list-500-page-1",
+      "method": "get_assets_list",
+      "params": {
+        "count": 500,
+        "offset": 0
+      },
+      "requestId": 18,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 271,
+      "attempts": 1,
+      "file": "raw/018-get_assets_list-500-page-1.json",
+      "sha256": "b48d88abaf3c44bc4ec3e3427b6f6db2448c242135a72bf163b29f0f691d697a"
+    },
+    {
+      "sequence": 19,
+      "label": "get_assets_list-500-page-2",
+      "method": "get_assets_list",
+      "params": {
+        "count": 500,
+        "offset": 500
+      },
+      "requestId": 19,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 217,
+      "attempts": 1,
+      "file": "raw/019-get_assets_list-500-page-2.json",
+      "sha256": "3bf67f0e7d5e40f7bd8d3477cef45d26d019b09dec8bed8afe650eb744973dc9"
+    },
+    {
+      "sequence": 20,
+      "label": "get_assets_list-500-page-3",
+      "method": "get_assets_list",
+      "params": {
+        "count": 500,
+        "offset": 1000
+      },
+      "requestId": 20,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 57,
+      "attempts": 1,
+      "file": "raw/020-get_assets_list-500-page-3.json",
+      "sha256": "38be25cd493bd6ed735bfd9694c87b4716971a8fb05df03386f005a48ab591a7"
+    },
+    {
+      "sequence": 21,
+      "label": "get_assets_list-500-page-4",
+      "method": "get_assets_list",
+      "params": {
+        "count": 500,
+        "offset": 1500
+      },
+      "requestId": 21,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 61,
+      "attempts": 1,
+      "file": "raw/021-get_assets_list-500-page-4.json",
+      "sha256": "8cc70b3c208f602e5da7450f7499b965a75e9e2811218ec093a5864b0b8f4421"
+    },
+    {
+      "sequence": 22,
+      "label": "get_assets_list-1000-page-1",
+      "method": "get_assets_list",
+      "params": {
+        "count": 1000,
+        "offset": 0
+      },
+      "requestId": 22,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 334,
+      "attempts": 1,
+      "file": "raw/022-get_assets_list-1000-page-1.json",
+      "sha256": "0ed6fbbeea4d59ce2aaba15bada8e2bb3d2b7e9f0c649da07a7c2214c84d22b0"
+    },
+    {
+      "sequence": 23,
+      "label": "get_assets_list-1000-page-2",
+      "method": "get_assets_list",
+      "params": {
+        "count": 1000,
+        "offset": 1000
+      },
+      "requestId": 23,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 56,
+      "attempts": 1,
+      "file": "raw/023-get_assets_list-1000-page-2.json",
+      "sha256": "58343069cfb2457c794cb9e3251266623451c76d1a6909db9c875e34270a6c16"
+    },
+    {
+      "sequence": 24,
+      "label": "get_assets_list-1000-page-3",
+      "method": "get_assets_list",
+      "params": {
+        "count": 1000,
+        "offset": 2000
+      },
+      "requestId": 24,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 57,
+      "attempts": 1,
+      "file": "raw/024-get_assets_list-1000-page-3.json",
+      "sha256": "3b568810c7f51d6d2dae4a98786e1f4c7b862ef2b1be1c470a425ebec65d32a7"
+    },
+    {
+      "sequence": 25,
+      "label": "get_asset_info-fusd",
+      "method": "get_asset_info",
+      "params": {
+        "asset_id": "86143388bd056a8f0bab669f78f14873fac8e2dd8d57898cdb725a2d5e2e4f8f"
+      },
+      "requestId": 25,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 52,
+      "attempts": 1,
+      "file": "raw/025-get_asset_info-fusd.json",
+      "sha256": "7053ad7a6344dd703c1f3c2c16d50f422678c06256266de1a2ee599e500fdd07"
+    },
+    {
+      "sequence": 26,
+      "label": "get_asset_info-btcx",
+      "method": "get_asset_info",
+      "params": {
+        "asset_id": "040a180aca4194a158c17945dd115db42086f6f074c1f77838621a4927fffa91"
+      },
+      "requestId": 26,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 52,
+      "attempts": 1,
+      "file": "raw/026-get_asset_info-btcx.json",
+      "sha256": "a5667f98837aa1daa7ef9b96a3f5a77fbe0601d2377fa5b5fe63e74b857500f1"
+    },
+    {
+      "sequence": 27,
+      "label": "get_asset_info-blaze",
+      "method": "get_asset_info",
+      "params": {
+        "asset_id": "000bbf5e428c2220488163ce41e25eaf8d82f77703fd5f058add7d11ed331efc"
+      },
+      "requestId": 27,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 51,
+      "attempts": 1,
+      "file": "raw/027-get_asset_info-blaze.json",
+      "sha256": "31e654ce60994835a7dd7c298aaf8fe793f9128260dcb5b64fca62b50839f3f3"
+    },
+    {
+      "sequence": 28,
+      "label": "getlastblockheader-after",
+      "method": "getlastblockheader",
+      "params": {},
+      "requestId": 28,
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "rateLimit": {
+        "limit": null,
+        "remaining": null,
+        "reset": null,
+        "policy": null,
+        "retryAfter": null
+      },
+      "durationMs": 52,
+      "attempts": 1,
+      "file": "raw/028-getlastblockheader-after.json",
+      "sha256": "3ee8fe6789432268658629d8d7be255445a10936afdbaec5222904083e04667b"
+    }
+  ]
+}

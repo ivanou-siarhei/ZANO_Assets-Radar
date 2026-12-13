@@ -1,0 +1,54 @@
+{
+  "name": "zano-asset-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zano Confidential Asset registry, verification and history radar (preview only).",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": "9.15.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "node scripts/next-cli.mjs dev --webpack",
+    "build": "node scripts/next-cli.mjs build --webpack",
+    "verify:export": "tsx scripts/verify-export.ts",
+    "probe": "tsx scripts/probe.ts",
+    "preview:collect": "tsx scripts/collect-preview.ts",
+    "preview:export": "tsx scripts/export-public-preview.ts",
+    "preview:track": "tsx scripts/track-preview-asset.ts",
+    "snapshot:dev": "tsx scripts/development-snapshot.ts",
+    "validate:dev": "tsx scripts/validate-development-dataset.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "lossless-json": "^4.3.4",
+    "minisearch": "^7.2.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass": "1.109.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
