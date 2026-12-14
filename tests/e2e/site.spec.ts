@@ -187,10 +187,14 @@ test('catalog uses theme surfaces and restores the theme before hydration', asyn
   await page.goto('assets/');
   await expect(page.locator('html')).toHaveAttribute('data-initial-theme', 'dark');
   const table = page.locator('table').first();
-  await expect(table.locator('..')).toHaveCSS('background-color', 'rgb(21, 31, 27)');
-  await expect(page.getByLabel('Search assets')).toHaveCSS('background-color', 'rgb(21, 31, 27)');
+  await expect(table.locator('..')).toHaveCSS('background-color', 'rgb(14, 19, 43)');
+  await expect(page.getByLabel('Search assets')).toHaveCSS('background-color', 'rgb(17, 22, 49)');
   await page.getByLabel('Color theme').selectOption('light');
   await expect(table.locator('..')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.getByLabel('Search assets')).toHaveCSS(
+    'background-color',
+    'rgb(255, 255, 255)',
+  );
 });
 
 test('core pages meet automated accessibility checks in both themes and viewport sizes', async ({

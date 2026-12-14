@@ -2,21 +2,29 @@
   display: block;
   font-weight: 650;
   margin-bottom: 8px;
+  color: var(--text);
 }
 .search {
   font: inherit;
-  border: 1px solid var(--line);
+  border: 1px solid var(--border);
   border-radius: 8px;
   width: min(100%, 520px);
   padding: 12px;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+.search:hover {
+  border-color: var(--border-strong);
+}
+.search::placeholder {
+  color: var(--text-muted);
 }
 .tableWrap {
   overflow-x: auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--surface-table);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 .pagination {
   display: flex;
@@ -32,9 +40,17 @@
 }
 .filters label {
   font-size: 0.85rem;
+  color: var(--text);
 }
 .filters select {
   margin-left: 6px;
-  padding: 6px;
+  padding: 6px 8px;
   font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.filters select:hover {
+  border-color: var(--border-strong);
 }
