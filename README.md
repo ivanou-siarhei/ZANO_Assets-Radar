@@ -1,6 +1,6 @@
 # Zano Asset Radar
 
-The v1.1 identity and discovery update is in progress. It adds published identity evidence, explicit search modes and a collision explorer. Published identity matches are based on full IDs in the intended Zano mainnet scope. The PREVIEW source network is not independently verified, and identity matches are not safety or reserve assessments. See `docs/SPEC.md` for the acceptance requirements and `docs/RECOVERY.md` for the inactive refresh plan.
+The v1.2 brand-identity update applies the official Zano blue, cyan and purple palette through centralized SCSS tokens on the `feat/brand-identity-v1.2` feature branch, pending owner review. It changes presentation only; routes, data, RPC, snapshots and trust modes are unchanged. The v1.1 identity and discovery update adds published identity evidence, explicit search modes and a collision explorer. Published identity matches are based on full IDs in the intended Zano mainnet scope. The PREVIEW source network is not independently verified, and identity matches are not safety or reserve assessments. See `docs/SPEC.md` for the acceptance requirements and `docs/RECOVERY.md` for the inactive refresh plan.
 
 Zano Asset Radar is an open-source, read-only catalog and history tool for Zano Confidential Assets. It is not a wallet, payment service, exchange or safety rating. Requirements and gate status are in [SPEC v3.2](docs/SPEC.md) and [PROJECT](docs/PROJECT.md).
 
