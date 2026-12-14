@@ -2,9 +2,10 @@
 
 import MiniSearch from 'minisearch';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-import { formatUnits } from '../lib/amount.js';
+import { compact, formatUnits } from '../lib/amount.js';
+import { publishedIdentity } from '../lib/registry.js';
 import type { SiteAsset } from '../lib/site-data.js';
 import { DESCRIPTOR_TAGS, TAG_LABELS } from '../lib/tags.js';
 
@@ -23,8 +24,31 @@ type CatalogAsset = Pick<
   | 'warnings'
   | 'tags'
 >;
-export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
+export function AssetBrowser({ assets, network }: { assets: CatalogAsset[]; network: string }) {
   const [query, setQuery] = useState('');
+  const [searchMode, setSearchMode] = useState('general');
+  const [caseSensitive, setCaseSensitive] = useState(false);
+  const [identityFilter, setIdentityFilter] = useState('all');
+  const [urlReady, setUrlReady] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setQuery(params.get('q') ?? '');
+    const mode = params.get('search');
+    if (mode && ['general', 'ticker', 'id', 'name'].includes(mode)) setSearchMode(mode);
+    setCaseSensitive(params.get('case') === '1');
+    setIdentityFilter(params.get('identity') === 'documented' ? 'documented' : 'all');
+    setUrlReady(true);
+  }, []);
+  useEffect(() => {
+    if (!urlReady) return;
+    const url = new URL(window.location.href);
+    for (const key of ['q', 'search', 'case', 'identity']) url.searchParams.delete(key);
+    if (query) url.searchParams.set('q', query);
+    if (searchMode !== 'general') url.searchParams.set('search', searchMode);
+    if (caseSensitive) url.searchParams.set('case', '1');
+    if (identityFilter !== 'all') url.searchParams.set('identity', identityFilter);
+    window.history.replaceState(window.history.state, '', url);
+  }, [query, searchMode, caseSensitive, identityFilter, urlReady]);
   const [page, setPage] = useState(0);
   const [status, setStatus] = useState('all');
   const [tag, setTag] = useState('all');
@@ -45,11 +69,20 @@ export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
       (asset) =>
         (status === 'all' || asset.status === status) &&
         (tag === 'all' || asset.tags.includes(tag as (typeof DESCRIPTOR_TAGS)[number])) &&
-        (!warningOnly || asset.warnings.length > 0),
+        (!warningOnly || asset.warnings.length > 0) &&
+        (identityFilter === 'all' || publishedIdentity(asset, network).status !== 'undocumented'),
     );
     const searched = !term
       ? filtered
       : (() => {
+          if (searchMode === 'ticker')
+            return filtered.filter((asset) =>
+              caseSensitive ? asset.ticker === query.trim() : asset.ticker.toLowerCase() === term,
+            );
+          if (searchMode === 'id' || /^[0-9a-f]{64}$/.test(term))
+            return filtered.filter((asset) => asset.asset_id === term);
+          if (searchMode === 'name')
+            return filtered.filter((asset) => asset.full_name.toLowerCase().includes(term));
           const exact = filtered.filter((asset) => asset.asset_id === term);
           if (exact.length === 1) return exact;
           const found = new Set(
@@ -93,7 +126,19 @@ export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
       }
       return a.asset_id < b.asset_id ? -1 : a.asset_id > b.asset_id ? 1 : 0;
     });
-  }, [assets, index, query, status, tag, warningOnly, sort]);
+  }, [
+    assets,
+    index,
+    query,
+    status,
+    tag,
+    warningOnly,
+    sort,
+    searchMode,
+    caseSensitive,
+    identityFilter,
+    network,
+  ]);
   const pages = Math.max(1, Math.ceil(matches.length / 50));
   const safePage = Math.min(page, pages - 1);
   return (
@@ -113,6 +158,47 @@ export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
         placeholder="Name, ticker or asset ID"
       />
       <div className={styles.filters}>
+        <label>
+          Search mode{' '}
+          <select
+            value={searchMode}
+            onChange={(event) => {
+              setSearchMode(event.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="general">General</option>
+            <option value="ticker">Exact ticker</option>
+            <option value="id">Exact asset ID</option>
+            <option value="name">Asset name</option>
+          </select>
+        </label>
+        {searchMode === 'ticker' && (
+          <label>
+            <input
+              type="checkbox"
+              checked={caseSensitive}
+              onChange={(event) => {
+                setCaseSensitive(event.target.checked);
+                setPage(0);
+              }}
+            />{' '}
+            Case-sensitive ticker
+          </label>
+        )}
+        <label>
+          Identity{' '}
+          <select
+            value={identityFilter}
+            onChange={(event) => {
+              setIdentityFilter(event.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="all">All</option>
+            <option value="documented">Documented</option>
+          </select>
+        </label>
         <label>
           Status{' '}
           <select
@@ -202,6 +288,17 @@ export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
                     <span className="small">
                       <bdi>{asset.full_name}</bdi>
                     </span>
+                    {query && (
+                      <div className="small">
+                        {searchMode === 'ticker' ||
+                        searchMode === 'id' ||
+                        [asset.asset_id, asset.ticker, asset.full_name].some(
+                          (value) => value.toLowerCase() === query.trim().toLowerCase(),
+                        )
+                          ? 'Exact match'
+                          : 'Partial match'}
+                      </div>
+                    )}
                     {asset.tags.length > 0 && (
                       <ul className="tagList">
                         {asset.tags.map((value) => (
@@ -218,7 +315,13 @@ export function AssetBrowser({ assets }: { assets: CatalogAsset[] }) {
                   <td>
                     <code>{asset.asset_id}</code>
                   </td>
-                  <td>{formatUnits(asset.current_supply, asset.decimal_point)}</td>
+                  <td>
+                    <span
+                      title={`Exact: ${formatUnits(asset.current_supply, asset.decimal_point)}`}
+                    >
+                      {compact(asset.current_supply, asset.decimal_point)}
+                    </span>
+                  </td>
                   <td>{asset.status.replace('_', ' ')}</td>
                 </tr>
               ))}

@@ -16,7 +16,14 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const data = await loadBuildSiteData();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { var theme = localStorage.getItem('zano-asset-radar-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch (_) {}`,
+          }}
+        />
+      </head>
       <body>
         <a className="skipLink" href="#main">
           Skip to content
@@ -29,6 +36,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <nav aria-label="Main navigation">
               <Link href="/">Overview</Link>
               <Link href="/assets/">Assets</Link>
+              <Link href="/collisions/">Collisions</Link>
               <Link href="/changes/">Activity</Link>
               <Link href="/compare/">Compare</Link>
               <Link href="/methodology/">Methodology</Link>

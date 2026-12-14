@@ -23,15 +23,22 @@ export function SupplyChart({ points }: { points: ChartPoint[] }) {
         />
         {coordinates.map(({ x, y, point }) => (
           <circle key={point.observed_at} cx={x} cy={y} r="1.2" fill="currentColor">
-            <title>
-              {point.observed_at}: {point.current_supply} atomic units
-              {point.gap_before ? ' (gap before)' : ''}
-            </title>
+            <title>{`${point.observed_at}: ${point.current_supply} atomic units${point.gap_before ? ' (gap before)' : ''}`}</title>
           </circle>
         ))}
       </svg>
       <figcaption>
-        Observed points only. Lines stop at gaps; exact atomic values are in the table.
+        {coordinates.length === 1
+          ? 'Historical chart will become available as more observations are collected.'
+          : 'Observed points only. Lines stop at gaps; exact atomic values are in the table.'}
+        {coordinates.length > 1 && (
+          <>
+            {' '}
+            Horizontal axis: observation time from {points[0]?.observed_at} to{' '}
+            {points[points.length - 1]?.observed_at}. Vertical axis: observed supply in atomic
+            units; the exact values are listed below.
+          </>
+        )}
       </figcaption>
     </figure>
   );

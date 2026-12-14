@@ -9,6 +9,19 @@ export default async function Methodology() {
       <div className="eyebrow">DATA &amp; METHODOLOGY</div>
       <h1>How to read this data</h1>
       <section className="panel">
+        <h2>Published identities and collisions</h2>
+        <p>
+          Published identity records match the full asset ID in the intended network scope. A
+          descriptor mismatch is displayed, and a publication does not independently verify the
+          network, safety, reserves or liquidity.
+        </p>
+        <p>
+          Collision statistics count distinct currently observed IDs. Exact ticker, case-insensitive
+          ticker and normalized-name groups can overlap. Name normalization and character warnings
+          are descriptive and do not implement complete Unicode confusable detection.
+        </p>
+      </section>
+      <section className="panel">
         <h2>Source and trust</h2>
         <p>
           {data.mode === 'PREVIEW'

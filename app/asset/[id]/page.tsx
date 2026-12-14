@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { CopyId } from '../../../components/copy-id.js';
+import { MatchingTickers } from '../../../components/matching-tickers.js';
 import { SupplyChart } from '../../../components/supply-chart.js';
 import { formatUnits, percent } from '../../../lib/amount.js';
+import { publishedIdentity } from '../../../lib/registry.js';
 import { loadBuildSiteData } from '../../../lib/site-data.js';
 import { TAG_LABELS } from '../../../lib/tags.js';
 
@@ -25,6 +27,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const data = await loadBuildSiteData();
   const asset = data.assets.find((entry) => entry.asset_id === id);
   if (!asset) notFound();
+  const identity = publishedIdentity(asset, data.mode === 'PREVIEW' ? 'zano-mainnet' : 'mock');
   const pct = percent(asset.current_supply, asset.total_max_supply);
   const related = data.assets.filter(
     (entry) =>
@@ -57,6 +60,28 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
           ID.
         </p>
       )}
+      {asset.warnings.length > 0 && (
+        <section className="panel">
+          <h2>Understanding warnings</h2>
+          <ul>
+            {asset.warnings.map((warning) => (
+              <li key={warning}>
+                {warning}:{' '}
+                {warning.startsWith('Ticker collision')
+                  ? 'More than one catalog asset shares this ticker when case is ignored.'
+                  : warning.startsWith('Similar normalized name')
+                    ? 'More than one catalog asset shares this name after normalization.'
+                    : warning.startsWith('Mixed scripts')
+                      ? 'The field uses characters from more than one writing system.'
+                      : warning.startsWith('Invisible or control')
+                        ? 'The field contains invisible or control characters.'
+                        : 'Review this descriptor warning and the full asset ID.'}
+              </li>
+            ))}
+          </ul>
+          <p>These observations do not establish fraud or safety.</p>
+        </section>
+      )}
       <section className="panel">
         <h2>Derived labels</h2>
         {asset.tags.length === 0 ? (
@@ -77,10 +102,43 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
             </ul>
           </>
         )}
-        <p>
-          Identification source: no provenance entry is recorded for this asset. Labels describe
-          observed descriptor fields; they do not establish authenticity.
-        </p>
+        <p>Labels describe observed descriptor fields; they do not establish authenticity.</p>
+      </section>
+      <section className="panel" aria-labelledby="published-identity">
+        <h2 id="published-identity">Published identity</h2>
+        {identity.status === 'undocumented' ? (
+          <p>Identity not documented.</p>
+        ) : (
+          <>
+            <p>
+              {identity.status === 'match'
+                ? 'Published identity match.'
+                : 'Published identity mismatch.'}{' '}
+              This matches a published ID and does not establish independent blockchain
+              verification, safety, liquidity or reserve adequacy.
+            </p>
+            {identity.discrepancies.length > 0 && (
+              <p className="warning">
+                Observed fields differ: {identity.discrepancies.join(', ')}.
+              </p>
+            )}
+            <p>
+              Published name: {identity.entry.expected_name} · ticker:{' '}
+              {identity.entry.expected_ticker} · decimals:{' '}
+              {identity.entry.expected_decimals ?? 'not documented'}.
+            </p>
+            <p>Source review date: {identity.entry.reviewed_at}.</p>
+            <ul>
+              {[identity.entry.primary_evidence, ...identity.entry.supplementary_evidence].map(
+                (source) => (
+                  <li key={source.url}>
+                    <a href={source.url}>{source.name}</a> ({source.type.replaceAll('_', ' ')})
+                  </li>
+                ),
+              )}
+            </ul>
+          </>
+        )}
       </section>
       <section className="panel">
         <h2>Asset ID</h2>
@@ -113,6 +171,9 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
       <section className="panel">
         <h2>Observation</h2>
         <p>
+          Source: {data.sourceLabel} · Latest successful observation: {data.lastCheck ?? 'Unknown'}.
+        </p>
+        <p>
           First seen by this catalog: {asset.first_seen ?? 'Not available for synthetic data'}
           {asset.from_baseline ? ' (baseline)' : ''}. This is not a blockchain registration date.
         </p>
@@ -128,7 +189,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
           <code className="fullId">{asset.owner_eth_pub_key || 'Not provided'}</code>
         </p>
       </section>
-      <section className="panel">
+      <section className="panel" tabIndex={0} aria-label="Supply observations">
         <h2>Supply observations</h2>
         <SupplyChart points={asset.supply_history} />
         {asset.supply_history.length === 0 ? (
@@ -166,20 +227,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
       </section>
       <section className="panel">
         <h2>Matching tickers</h2>
-        {related.length === 0 ? (
-          <p>No other observed ticker matches.</p>
-        ) : (
-          <ul>
-            {related.map((other) => (
-              <li key={other.asset_id}>
-                <Link href={`/asset/${other.asset_id}/`}>
-                  <code>{other.asset_id}</code>
-                </Link>{' '}
-                · {other.status.replace('_', ' ')}
-              </li>
-            ))}
-          </ul>
-        )}
+        <MatchingTickers currentId={id} assets={related} />
         <p>Names and tickers do not establish identity.</p>
       </section>
       <section className="panel">

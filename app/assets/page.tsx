@@ -21,6 +21,7 @@ export default async function AssetsPage() {
       )}
       <AssetIdLookup ids={data.assets.map((asset) => asset.asset_id)} />
       <AssetBrowser
+        network={data.mode === 'PREVIEW' ? 'zano-mainnet' : 'mock'}
         assets={data.assets.map(
           ({
             asset_id,

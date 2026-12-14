@@ -5,16 +5,16 @@
 }
 .search {
   font: inherit;
-  border: 1px solid #a9beb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   width: min(100%, 520px);
   padding: 12px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
 }
 .tableWrap {
   overflow-x: auto;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
 }

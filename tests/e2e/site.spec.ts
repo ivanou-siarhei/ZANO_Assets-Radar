@@ -103,6 +103,51 @@ test('catalog filters, exact ID lookup and explicit unknown-ID handling', async 
   await expect(page.getByRole('heading', { name: 'Supply observations' })).toBeVisible();
 });
 
+test('exact ticker search keeps collisions and excludes partial tickers', async ({ page }) => {
+  const response = await page.request.get('data/catalog.json');
+  const catalog = (await response.json()) as { assets: Asset[] };
+  await page.goto('assets/');
+  await page.getByLabel('Search mode').selectOption('ticker');
+  await page.getByLabel('Search assets').fill('fUSD');
+  const matching = catalog.assets.filter((asset) => asset.ticker.toLowerCase() === 'fusd');
+  await expect(page.locator('tbody tr')).toHaveCount(matching.length);
+  await expect(page).toHaveURL(/search=ticker/);
+  await page.reload();
+  await expect(page.getByLabel('Search assets')).toHaveValue('fUSD');
+  await expect(page.getByLabel('Search mode')).toHaveValue('ticker');
+  await page.getByLabel('Case-sensitive ticker').check();
+  await expect(page.locator('tbody tr')).toHaveCount(
+    catalog.assets.filter((asset) => asset.ticker === 'fUSD').length,
+  );
+  await page.getByLabel('Search mode').selectOption('id');
+  await page.getByLabel('Search assets').fill('f'.repeat(64));
+  await expect(page.getByText('No assets match your search.')).toBeVisible();
+});
+
+test('collision groups allow comparison of distinct assets', async ({ page }) => {
+  await page.goto('collisions/');
+  await expect(page.getByRole('heading', { name: 'Collisions', exact: true })).toBeVisible();
+  const firstGroup = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: /^Exact ticker collisions/ }) })
+    .locator('.panel')
+    .first();
+  const choices = firstGroup.getByRole('checkbox');
+  await choices.nth(0).check();
+  await choices.nth(1).check();
+  await page.getByRole('link', { name: 'Compare selected assets' }).click();
+  await expect(page.getByRole('rowheader', { name: 'Observed supply' })).toBeVisible();
+});
+
+test('asset details compare a selected ticker match', async ({ page }) => {
+  await page.goto('asset/86143388bd056a8f0bab669f78f14873fac8e2dd8d57898cdb725a2d5e2e4f8f/');
+  await expect(page.getByRole('heading', { name: 'Published identity' })).toBeVisible();
+  const region = page.getByRole('region', { name: 'Matching ticker assets' });
+  await region.getByRole('checkbox').first().check();
+  await page.getByRole('link', { name: 'Compare selected assets' }).click();
+  await expect(page.getByRole('rowheader', { name: 'Observed supply' })).toBeVisible();
+});
+
 test('derived labels are shown and filterable', async ({ page }) => {
   const response = await page.request.get('data/catalog.json');
   const catalog = (await response.json()) as { assets: Asset[] };
@@ -130,6 +175,46 @@ test('color theme follows system by default and persists an explicit choice', as
   await expect
     .poll(() => page.evaluate(() => document.documentElement.hasAttribute('data-theme')))
     .toBe(false);
+});
+
+test('catalog uses theme surfaces and restores the theme before hydration', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('zano-asset-radar-theme', 'dark');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.dataset.initialTheme = document.documentElement.dataset.theme;
+    });
+  });
+  await page.goto('assets/');
+  await expect(page.locator('html')).toHaveAttribute('data-initial-theme', 'dark');
+  const table = page.locator('table').first();
+  await expect(table.locator('..')).toHaveCSS('background-color', 'rgb(21, 31, 27)');
+  await expect(page.getByLabel('Search assets')).toHaveCSS('background-color', 'rgb(21, 31, 27)');
+  await page.getByLabel('Color theme').selectOption('light');
+  await expect(table.locator('..')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});
+
+test('core pages meet automated accessibility checks in both themes and viewport sizes', async ({
+  page,
+}) => {
+  const response = await page.request.get('data/catalog.json');
+  const catalog = (await response.json()) as { assets: Asset[] };
+  const routes = ['assets/', `asset/${catalog.assets[0]!.asset_id}/`, 'compare/', 'changes/'];
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ['light', 'dark']) {
+      for (const route of routes) {
+        await page.goto(route);
+        await page.getByLabel('Color theme').selectOption(theme);
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        expect(results.violations, `${route} ${theme} ${width}`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        );
+      }
+    }
+  }
 });
 
 test('methodology exposes schema, status and data links with the build base path', async ({

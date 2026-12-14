@@ -57,6 +57,8 @@ describe('Stage 1 revised acceptance', () => {
     expect(compact('1000000000000', 12)).toBe('1');
     expect(deltaAtomic('18446744073709551615', '0')).toBe('-18446744073709551615');
     expect(percent('1', '0')).toBeNull();
+    expect(percent('12000000', '1000000000000000')).toBe('0.0000012');
+    expect(percent('1', '1000000000000000000')).not.toBe('0.00');
   });
   test('flags collisions, mixed scripts and invisible/control characters', () => {
     const a = [

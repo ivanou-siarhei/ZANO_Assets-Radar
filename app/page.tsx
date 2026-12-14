@@ -1,11 +1,22 @@
 import Link from 'next/link';
 
 import { Freshness } from '../components/freshness.js';
+import { analyzeLabels } from '../lib/labels.js';
+import { publishedIdentity } from '../lib/registry.js';
 import { loadBuildSiteData } from '../lib/site-data.js';
 
 export default async function Overview() {
   const data = await loadBuildSiteData();
   const observed = data.assets.filter((asset) => asset.status === 'observed').length;
+  const observedAssets = data.assets.filter((asset) => asset.status === 'observed');
+  const labels = analyzeLabels(observedAssets);
+  const tickerAffected = new Set(labels.caseInsensitiveTickerCollisions.flat()).size;
+  const identityMatches = observedAssets.filter(
+    (asset) =>
+      publishedIdentity(asset, data.mode === 'PREVIEW' ? 'zano-mainnet' : 'mock').status ===
+      'match',
+  ).length;
+  const anomalies = observedAssets.filter((asset) => asset.warnings.length > 0).length;
   const check = data.lastCheck ? Date.parse(data.lastCheck) : NaN;
   const baseline = data.baselineAt ? Date.parse(data.baselineAt) : NaN;
   const recent = Number.isFinite(check)
@@ -61,6 +72,33 @@ export default async function Overview() {
           <div className="small">
             <Link href="/data/status.json">Machine-readable status</Link>
           </div>
+        </div>
+      </section>
+      <section className="stats" aria-label="Discovery summary">
+        <div>
+          <span>Published identity matches</span>
+          <strong>{identityMatches.toLocaleString('en-US')}</strong>
+          <Link href="/assets/?identity=documented">Explore documented identities</Link>
+        </div>
+        <div>
+          <span>Assets with ticker collisions</span>
+          <strong>{tickerAffected.toLocaleString('en-US')}</strong>
+          <Link href="/collisions/">Explore collisions</Link>
+        </div>
+        <div>
+          <span>Case-insensitive ticker groups</span>
+          <strong>{labels.caseInsensitiveTickerCollisions.length.toLocaleString('en-US')}</strong>
+          <Link href="/collisions/">Explore ticker groups</Link>
+        </div>
+        <div>
+          <span>Similar normalized-name groups</span>
+          <strong>{labels.normalizedNameCollisions.length.toLocaleString('en-US')}</strong>
+          <Link href="/collisions/">Explore name groups</Link>
+        </div>
+        <div>
+          <span>Assets with descriptor warnings</span>
+          <strong>{anomalies.toLocaleString('en-US')}</strong>
+          <small>Based on observed warning labels</small>
         </div>
       </section>
       <section className="stats" aria-label="Catalog summary">

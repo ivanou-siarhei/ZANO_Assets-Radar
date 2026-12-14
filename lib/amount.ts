@@ -49,13 +49,22 @@ export function compareAmounts(a: string, decimalsA: number, b: string, decimals
   return normalizedLeft < normalizedRight ? -1 : normalizedLeft > normalizedRight ? 1 : 0;
 }
 
-/** Percentage with two decimal places, truncated, or null for a zero denominator. */
+/** Percentage with adaptive precision, truncated, or null for a zero denominator. */
 export function percent(a: string, b: string): string | null {
   const numerator = parseAtomic(a);
   const denominator = parseAtomic(b);
   if (denominator === 0n) return null;
-  const hundredths = (numerator * 10000n) / denominator;
-  return `${hundredths / 100n}.${(hundredths % 100n).toString().padStart(2, '0')}`;
+  let precision = 2;
+  let scale = 100n;
+  let scaled = (numerator * 100n * scale) / denominator;
+  const tiny = numerator !== 0n && scaled === 0n;
+  while (tiny && scaled < 10n && precision < 80) {
+    precision++;
+    scale *= 10n;
+    scaled = (numerator * 100n * scale) / denominator;
+  }
+  if (numerator !== 0n && scaled === 0n) return `<0.${'0'.repeat(79)}1`;
+  return `${scaled / scale}.${(scaled % scale).toString().padStart(precision, '0')}`;
 }
 
 /** Display-only compact notation, truncated to two fractional digits. */

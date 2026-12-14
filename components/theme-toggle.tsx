@@ -10,7 +10,12 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('system');
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Theme selection still works when browser storage is unavailable.
+    }
     if (saved === 'light' || saved === 'dark') setTheme(saved);
     setReady(true);
   }, []);
@@ -18,10 +23,18 @@ export function ThemeToggle() {
     if (!ready) return;
     if (theme === 'system') {
       delete document.documentElement.dataset.theme;
-      window.localStorage.removeItem(STORAGE_KEY);
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Keep the current selection for this page.
+      }
     } else {
       document.documentElement.dataset.theme = theme;
-      window.localStorage.setItem(STORAGE_KEY, theme);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, theme);
+      } catch {
+        // Keep the current selection for this page.
+      }
     }
   }, [theme, ready]);
   return (
