@@ -1,55 +1,218 @@
+<div align="center">
+
 # Zano Asset Radar
 
-The v1.2 brand-identity update applies the official Zano blue, cyan and purple palette through centralized SCSS tokens on the `feat/brand-identity-v1.2` feature branch, pending owner review. It changes presentation only; routes, data, RPC, snapshots and trust modes are unchanged. The v1.1 identity and discovery update adds published identity evidence, explicit search modes and a collision explorer. Published identity matches are based on full IDs in the intended Zano mainnet scope. The PREVIEW source network is not independently verified, and identity matches are not safety or reserve assessments. See `docs/SPEC.md` for the acceptance requirements and `docs/RECOVERY.md` for the inactive refresh plan.
+### Confidential Asset Intelligence & Identity Discovery
 
-Zano Asset Radar is an open-source, read-only catalog and history tool for Zano Confidential Assets. It is not a wallet, payment service, exchange or safety rating. Requirements and gate status are in [SPEC v3.2](docs/SPEC.md) and [PROJECT](docs/PROJECT.md).
+**Explore assets · Track observed supply · Discover collisions · Check published identities**
 
-## Trust and current status
+[![Live demo](https://img.shields.io/badge/Live_demo-Asset_Radar-274CFF?style=for-the-badge)](https://zano-assets-radar.vercel.app/)
+[![Data mode](https://img.shields.io/badge/Data_mode-PREVIEW-0C0C3A?style=for-the-badge)](https://zano-assets-radar.vercel.app/methodology/)
+[![License](https://img.shields.io/badge/License-MIT-601FFF?style=for-the-badge)](LICENSE)
 
-- **MOCK**: synthetic data for development.
-- **PREVIEW**: real data from one otherwise unverified source; it is not independently verified blockchain history.
-- **VERIFIED**: reserved for production after the required independent sources, network identity, chain and dataset checks. It is currently unavailable. PREVIEW is never automatically promoted.
+[Overview](https://zano-assets-radar.vercel.app/) · [Assets](https://zano-assets-radar.vercel.app/assets/) · [Collisions](https://zano-assets-radar.vercel.app/collisions/) · [Activity](https://zano-assets-radar.vercel.app/activity/) · [Compare](https://zano-assets-radar.vercel.app/compare/) · [Methodology](https://zano-assets-radar.vercel.app/methodology/)
 
-The Stage 2 MVP PREVIEW gate and the Stage 3 static-UI gate have passed locally. The interface includes Overview, a searchable and filterable catalog, 1,005 static asset detail pages, Activity/Changes, a 2–3 asset comparison, Methodology, derived descriptor labels and catalog/status JSON exports. The site does not call RPC; it is built from the validated snapshot.
+</div>
 
-Root and project-subpath static exports have been tested with eight Chromium E2E tests, including same-origin request observation and automated WCAG A/AA checks on six routes. Automated checks do not replace a manual accessibility review. The Stage 4 offline publication-preparation scope is verified locally: `pnpm verify:export` performs a read-only, fail-closed check of the build, an offline CI workflow exists with pinned actions and read-only permissions, and the Pages artifact deploy job remains disabled (`if: false`). A guarded `snapshot.yml` draft also exists, but it is inert unless the owner configures `ZANO_DAEMON_URL`, `ENABLE_PREVIEW_SNAPSHOT=true` and a protected `preview-data` branch; it commits only content changes to that branch, does not deploy, and has not run. No scheduled collection, GitHub Actions run, public deployment or GitHub artifact measurement exists. A second independent node, trusted genesis, production archives and tested recovery remain missing, so the Stage 4 mainnet/publication gate and VERIFIED production are blocked. See the [THREAT_MODEL](docs/THREAT_MODEL.md).
+---
 
-## Local development
+## About
 
-Use Node.js 24 and pnpm 9.15.0, then run `pnpm install --frozen-lockfile`. Available checks are `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm build`, `pnpm test:e2e` and `pnpm verify:export` after a build.
+Zano Asset Radar is an independent, open-source, read-only research tool for Confidential Assets in the [Zano](https://zano.org/) ecosystem.
 
-The following command performs a **dry run** using a complete, explicitly synthetic descriptor array:
+Asset names and tickers are not unique identifiers. Different assets may share the same name or symbol, making identification by label alone unreliable. Radar helps users inspect the full Asset ID, examine published identity evidence, compare similar assets and understand changes in observed public descriptors over time.
 
-```sh
-pnpm snapshot:dev --mode MOCK --input fixtures/synthetic/development-assets.json --at 2026-01-01T00:00:00.000Z
+No wallet connection, account or transaction is required. The project is not affiliated with or endorsed by Zano, and it does not attempt to expose confidential balances or transactions.
+
+## Why it matters
+
+The public PREVIEW snapshot from **December 12, 2026** illustrates the scale of the identification problem:
+
+| Snapshot metric | Observed value |
+| --- | ---: |
+| Distinct observed asset IDs | 1,005 |
+| Assets affected by case-insensitive ticker collisions | 381 (37.9%) |
+| Exact ticker collision groups | 48 |
+| Case-insensitive ticker collision groups | 54 |
+| Normalized-name collision groups | 46 |
+| Published identity matches | 1 |
+
+These are historical single-source observations, not live network statistics. Groups can overlap, and a collision is not evidence of fraud. See the [published dashboard](https://zano-assets-radar.vercel.app/) for the snapshot currently served by the application.
+
+## Features
+
+| Feature | What you can do |
+| --- | --- |
+| Overview | Explore catalog metrics, data freshness and source status. |
+| Asset discovery | Search by name, ticker or full Asset ID; use explicit search modes and filters. |
+| Asset details | Inspect full identifiers, observed and maximum supply, precision, public metadata, control fields and warning labels. |
+| Published identity evidence | Match curated identity records by full Asset ID and inspect the associated evidence links. |
+| Collision Explorer | Discover shared tickers, normalized-name similarities and character warnings. |
+| Compare | Examine two or three distinct assets side by side. |
+| Observed activity | Explore recorded changes and supply observations as history accumulates. |
+| Open data | Download versioned catalog and status JSON files for independent analysis. |
+| Theme support | Use the interface in light, dark or system theme with Zano-inspired colors. |
+
+### Try it: Freedom Dollar (fUSD)
+
+1. Open [Assets](https://zano-assets-radar.vercel.app/assets/) and select the exact, case-insensitive ticker search mode.
+2. Search for `fUSD` and examine the distinct IDs returned.
+3. Find the asset with published identity evidence and inspect its source links.
+4. Open [Collisions](https://zano-assets-radar.vercel.app/collisions/) to compare assets that use the same ticker.
+
+The purpose is to help users distinguish assets by identifiers and documented evidence, not to label every undocumented asset as suspicious.
+
+## Data, trust and limitations
+
+> [!IMPORTANT]
+> The public deployment is in **PREVIEW** mode. Its data comes from one RPC source and has not been independently verified. An identity match is not a guarantee of safety, reserves, liquidity or issuer reliability.
+
+| Mode | Meaning |
+| --- | --- |
+| `MOCK` | Synthetic development data. |
+| `PREVIEW` | Observations from a single RPC source. |
+| `VERIFIED` | Reserved for independently corroborated data after the required network, integrity and recovery gates. Not available today. |
+
+PREVIEW is never automatically upgraded to VERIFIED. The catalog is not a complete chain index or a real-time feed. Its observation history starts with the first accepted snapshot, not with asset registration. Supply differences alone do not establish mint or burn transactions; activity between observations can be missed.
+
+The existing automated collection workflow is prepared but not enabled. The site serves the most recently published build; freshness and recovery information should be checked before using its data. Local revision checksums detect accidental content corruption but do not authenticate the RPC source. Automatic rollback and full production reorganization recovery are not implemented. Current name-similarity checks do not provide complete Unicode confusable detection.
+
+Read the [Methodology](https://zano-assets-radar.vercel.app/methodology/) for details.
+
+## Architecture
+
+Radar separates collection, validation and publication from the public interface. The browser does not need to contact a Zano RPC node.
+
+```mermaid
+flowchart TD
+    A[Zano daemon RPC] --> B[Read-only collector]
+    B --> C[Lossless parsing and validation]
+    C --> D[Versioned observations and integrity checks]
+    D --> E[PREVIEW snapshot]
+    E --> F[Next.js static build]
+    F --> G[Static hosting / Vercel]
+    G --> H[Web interface]
+    G --> I[Catalog and status JSON]
 ```
 
-Add `--write --complete-input` to save a local development observation. The flag is the operator's assertion that the array is complete; it does not verify the input or its source. Use a strictly later UTC timestamp for each subsequent observation. Local files are stored under the ignored `.development-data/MOCK/` or `.development-data/PREVIEW/` directory. They are never promoted to VERIFIED.
+The collector checks repeated scans and source-bound checkpoint continuity. Incomplete or inconsistent observations are rejected. The static export uses accepted data, keeping ordinary page requests independent of RPC availability.
 
-```sh
-pnpm validate:dev --mode MOCK
+### Technology stack
+
+- **Frontend:** Next.js, React, TypeScript, SCSS.
+- **Data processing:** lossless JSON, Zod, BigInt, SHA-256 revision manifests.
+- **Quality checks:** ESLint, TypeScript, Vitest, Playwright, axe-core, Prettier.
+- **Delivery:** GitHub Actions for CI; Vercel for static hosting.
+- **Runtime for development and builds:** Node.js 24 and pnpm 9.15.0.
+
+## Roadmap
+
+Radar is intended to evolve from a useful asset-discovery catalog into a transparent asset intelligence layer for the Zano ecosystem. The following is a proposed direction, not a promise of release dates or completed functionality.
+
+### Phase 1 — Reliable data and broader identity coverage
+
+- Enable guarded periodic PREVIEW collection and safe publication of accepted snapshots, with a persistent history and failure reporting.
+- Expand the curated Asset Identity Registry through documented issuer sources and reviewed community contributions.
+- Introduce full Unicode confusable checks to complement the existing ticker and normalized-name warnings.
+- Improve visualization of supply and descriptor changes as observations accumulate.
+- Add personal asset watchlists and optional notifications for new observations, supply changes and newly detected collisions.
+
+### Phase 2 — Independently corroborated data
+
+- Establish a trusted network identity and agreement between independently operated Zano RPC nodes.
+- Develop durable archives, checkpoint-based recovery and auditable correction records.
+- Test interrupted publication and chain reorganization recovery end to end.
+- Introduce VERIFIED mode only after all of its acceptance requirements have been met.
+- Extend historical analysis with explicit coverage periods, data gaps and revision provenance.
+
+### Phase 3 — Ecosystem integrations and research tools
+
+- Publish a documented, versioned data interface and optional TypeScript SDK for wallets, exchanges and other ecosystem applications.
+- Investigate safe Zano Companion and wallet integrations for full-ID asset discovery and user-confirmed whitelisting. Radar would not handle private keys or sign transactions.
+- Explore issuer-submitted, cryptographically signed identity statements, with transparent review and revocation policies where supported by the protocol.
+- Add downloadable research reports, richer historical charts and ecosystem-level asset statistics.
+- Explore market and liquidity context from supported Zano ecosystem services, matched by full Asset ID and clearly separated from chain observations.
+
+Future work depends on data availability, infrastructure, protocol capabilities, security review and community feedback. The project will preserve its read-only, privacy-conscious core rather than becoming a wallet or an exchange.
+
+## Quick start
+
+Requirements: **Node.js 24.x**, **pnpm 9.15.0** and Git.
+
+```bash
+git clone https://github.com/ivanou-siarhei/ZANO_Assets-Radar.git
+cd ZANO_Assets-Radar
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-For a live single-source PREVIEW, configure `ZANO_DAEMON_URL` in the environment or `.env`, then run `pnpm preview:collect`. It performs two complete scans at a stable tip, refuses omissions of previously observed IDs, checks its prior source-bound checkpoint and writes only to the local PREVIEW store. The public development-node URL and its limitations are documented in [FINDINGS](docs/FINDINGS.md); do not use it as a production verifier. Failure leaves the previous accepted content in place. Two scans from one source do not prove independent correctness or completeness.
+Open <http://localhost:3000>. The repository includes a portable PREVIEW snapshot, so exploring the interface does not require an RPC endpoint. A valid local PREVIEW dataset takes precedence when present; otherwise the build falls back to the portable snapshot or an explicitly marked MOCK fixture. Invalid PREVIEW data fails the build.
 
-Automatic Zano Companion whitelist integration is not enabled. To add an asset manually, copy its full ID, open the Zano Desktop Wallet Assets tab, choose the options menu and Whitelist Asset, paste the ID and choose Add Token. Verify the full ID first. The isolated [Companion probe](tools/companion-probe/README.md) is research only and does not change this application behavior.
+### Build and verify
 
-Run `pnpm dev` for the local interface, or `pnpm build` to generate the static site in `out/`. At build time the interface uses the validated local PREVIEW dataset if present, otherwise the portable `data/preview-snapshot.json`, and otherwise an explicitly marked synthetic MOCK fixture. Corrupt PREVIEW data stops the build. For a project-subpath build, set `NEXT_PUBLIC_BASE_PATH` to an absolute path such as `/zano-radar` before building. Next telemetry is disabled by the project's command wrapper.
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm format:check
+pnpm build
+pnpm verify:export
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
 
-After a build, run `pnpm verify:export`. It fails closed and writes nothing if routes, asset detail pages, catalog/status fields, IDs, amount strings, labels, recovery state or the PREVIEW snapshot are inconsistent. It also rejects an otherwise coherent export while `recovery_required` is `true`. Use `--dir` for another export, `--snapshot` for another snapshot, or `--no-snapshot` only for a MOCK check. CI runs the same checks without secrets or live RPC; the Pages workflow also verifies before uploading an artifact. Publication and rollback steps are in [RECOVERY](docs/RECOVERY.md).
+The static output is written to `out/`. For a subpath deployment, configure `NEXT_PUBLIC_BASE_PATH` before building and `STATIC_TEST_BASE` for browser tests. `pnpm verify:export` checks the exported artifact and rejects an inconsistent or recovery-blocked export.
 
-The prepared `.github/workflows/snapshot.yml` is a guarded draft: scheduled runs require the repository variable `ENABLE_PREVIEW_SNAPSHOT=true`, and every live run requires the `ZANO_DAEMON_URL` secret. It restores and validates the local PREVIEW store from the dedicated `preview-data` branch, refuses a missing store unless a manually dispatched run sets `bootstrap=true`, then collects, exports, builds, verifies and uploads only a small PREVIEW artifact. It commits the store back to that branch only when content changes; it never force-pushes, deploys or promotes data. The branch, branch protection, write policy and growth budget are not configured, and no live or scheduled run has been executed.
+See [GitHub Actions](https://github.com/ivanou-siarhei/ZANO_Assets-Radar/actions) for actual CI results. Automated accessibility checks do not replace manual review.
 
-Install the Playwright Chromium browser once with `pnpm exec playwright install chromium`, then run `pnpm test:e2e`. The test server serves `out/` on `127.0.0.1:3219`; for a subpath build set `STATIC_TEST_BASE=/zano-radar` and optionally `STATIC_TEST_PORT`. Keep `NO_PROXY=127.0.0.1,localhost` when a local proxy is configured.
+### Collecting a local PREVIEW snapshot
 
-The local store rejects damaged content, a conflicting lock, a missing status pointer with remaining files, a disappearance of more than half of previously observed assets, and content larger than 64 MiB. It never truncates history to meet that limit. A failed operation requires investigation; do not delete the lock or reset a dataset automatically. A crash may leave staged files or a stale lock, and power-loss durability has not been established. See the [recovery notes](docs/RECOVERY.md). These development safeguards do not replace the required production verification or recovery procedure.
+For research and development only, configure `ZANO_DAEMON_URL` in the local environment or `.env` using a suitable Zano daemon RPC endpoint. Then:
 
-## Documentation and license
+```bash
+pnpm preview:collect
+pnpm preview:export
+pnpm build
+pnpm verify:export
+```
 
-- Local PREVIEW screenshots: [Overview](docs/screenshots/overview-preview.png) and [Assets](docs/screenshots/assets-preview.png). They show a historical local snapshot, not a live demo.
-- [Release preparation](docs/RELEASE_DRAFT.md), [changelog](CHANGELOG.md), [catalog research draft](docs/CATALOG_RESEARCH.md), [video script](docs/VIDEO_SCRIPT.md), [silent video draft](docs/media/preview-demo-draft.webm) and [Stage 6 progress report](docs/STAGE6_REPORT.md).
-- [SPEC](docs/SPEC.md), [PROJECT](docs/PROJECT.md), [DECISIONS](docs/DECISIONS.md), [KNOWLEDGE](docs/KNOWLEDGE.md), [FINDINGS](docs/FINDINGS.md)
-- [Stage 3 report](docs/STAGE3_REPORT.md), [Stage 4 report](docs/STAGE4_REPORT.md), [Threat model](docs/THREAT_MODEL.md), [Recovery runbook](docs/RECOVERY.md)
-- [Roadmap](docs/ROADMAP.md), [Deferred work](docs/BACKLOG.md)
+Do not treat this procedure as independent verification or use a public development endpoint as a trusted production verifier. Keep local stores and secrets out of the public repository. If a recovery marker or inconsistent state is detected, investigate rather than automatically clearing locks, resetting history or publishing a replacement baseline.
 
-License: [MIT](LICENSE).
+The prepared snapshot workflow requires explicit operator configuration and a protected data branch before scheduled operation. See the [workflow definitions](.github/workflows/) before enabling it.
+
+## Open data
+
+The public deployment exposes static machine-readable exports:
+
+- [Catalog JSON](https://zano-assets-radar.vercel.app/data/catalog.json)
+- [Status JSON](https://zano-assets-radar.vercel.app/data/status.json)
+
+Amounts are represented as exact strings in atomic units; timestamps use UTC. Check the revision and trust mode before combining exports or using them in other applications. There is currently no dynamic API, real-time guarantee or service-level agreement.
+
+## Contributing
+
+Community feedback is welcome. You can [open a GitHub issue](https://github.com/ivanou-siarhei/ZANO_Assets-Radar/issues) to report an issue, suggest a feature or propose a documented identity entry.
+
+For asset identity submissions, provide the full Asset ID, the network, primary evidence and any supplementary sources. A ticker or name by itself is insufficient. Please do not include private keys, seed phrases, private balances or sensitive information in issues or pull requests.
+
+## Resources
+
+- [Live demo](https://zano-assets-radar.vercel.app/)
+- [Methodology and data limitations](https://zano-assets-radar.vercel.app/methodology/)
+- [Changelog](CHANGELOG.md)
+- [GitHub Actions](https://github.com/ivanou-siarhei/ZANO_Assets-Radar/actions)
+- [Zano documentation](https://docs.zano.org/)
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**Read the ID, not just the name.**
+
+An independent, privacy-conscious research tool for the Zano ecosystem.
+
+</div>
